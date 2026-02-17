@@ -1,0 +1,15 @@
+# envs
+.env
+
+# dependencies
+node_modules/
+
+# uploaded data and build artifacts
+data/
+dist/
+build/
+
+# macOS / logs
+.DS_Store
+npm-debug.log
+yarn-error.log
