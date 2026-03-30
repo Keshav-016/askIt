@@ -43,7 +43,7 @@ Open the frontend dev server (Vite) URL shown after `npm run dev` (typically htt
 - Ask a question (JSON):
 
 ```bash
-curl -X POST http://localhost:PORT/api/ask \
+curl -X POST http://localhost:3000/api/getResponse \
   -H "Content-Type: application/json" \
   -d '{"question":"What is the capital of France?"}'
 ```
@@ -51,9 +51,9 @@ curl -X POST http://localhost:PORT/api/ask \
 - Upload documents (multipart/form-data):
 
 ```bash
-curl -X POST http://localhost:PORT/api/upload \
-  -F "files=@/path/to/doc1.pdf" \
-  -F "files=@/path/to/doc2.txt"
+curl -X POST http://localhost:3000/api/upload \
+  -F "documents=@/path/to/doc1.pdf" \
+  -F "documents=@/path/to/doc2.txt"
 ```
 
 Notes:
@@ -109,6 +109,40 @@ Notes:
 
 - The exact image name or port can change between Chroma releases—check the ChromaDB docs if the image above fails.
 - Running Ollama and Chroma locally is convenient for development but evaluate resource usage (models and Chroma) on your machine.
+
+## Docker compose (recommended)
+
+From repo root:
+
+```bash
+docker compose up --build
+```
+
+- Backend available at `http://localhost:3000`
+- Ollama API in container at `http://localhost:11434`
+- ChromaDB API in container at `http://localhost:8000`
+
+Check health:
+
+```bash
+curl http://localhost:3000/health
+```
+
+Ask a question:
+
+```bash
+curl -X POST http://localhost:3000/api/getResponse \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What is system design?"}'
+```
+
+Upload documents:
+
+```bash
+curl -X POST http://localhost:3000/api/upload \
+  -F "documents=@/path/to/doc1.pdf" \
+  -F "documents=@/path/to/doc2.txt"
+```
 
 ## Contributing
 

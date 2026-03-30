@@ -1,0 +1,40 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - 11434:11434
+    volumes:
+      - ollama-data:/root/.ollama
+    entrypoint: ['/bin/sh', '-c']
+    command: >
+      "ollama serve &
+      sleep 5 &&
+      ollama pull llama3 &&
+      ollama pull nomic-embed-text &&
+      wait"
+
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - 8000:8000
+    volumes:
+      - chroma-data:/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - 3000:3000
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/data:/data
+    depends_on:
+      - ollama
+      - chroma
+
+volumes:
+  ollama-data:
+    external: true
+  chroma-data:
